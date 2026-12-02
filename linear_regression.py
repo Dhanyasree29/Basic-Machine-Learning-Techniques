@@ -1,13 +1,19 @@
-import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LinearRegression
-import matplotlib.pyplot as plt
+from sklearn.metrics import r2_score
 
-X = np.array([[1],[2],[3],[4],[5]])
-y = np.array([2,4,6,8,10])
+data = {'Hours': [1,2,3,4,5,6,7,8,9,10],
+        'Marks': [20,35,40,50,55,65,70,80,85,95]}
+df = pd.DataFrame(data)
+
+X = df[['Hours']]
+y = df['Marks']
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=0)
 
 model = LinearRegression()
-model.fit(X, y)
-print("Prediction for 6:", model.predict([[6]]))
-plt.scatter(X, y)
-plt.plot(X, model.predict(X), color='red')
-plt.show()
+model.fit(X_train, y_train)
+
+print("Prediction:", model.predict(X_test))
+print("Accuracy:", r2_score(y_test, model.predict(X_test)))
